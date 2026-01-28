@@ -1,0 +1,208 @@
+---
+title: "Foundations of Regression"
+author: "<br><br><span style='font-size:25px;'><strong>Lesley Chapman Hannah, Ph.D., M.S.</strong></span><br>College of Graduate Studies<br>Northeast Ohio Medical University"
+format:
+  revealjs:
+    theme: simple
+    slide-number: true
+    chalkboard: true
+    #incremental: true
+    code-fold: false
+execute:
+  echo: true
+  warning: false
+  message: false
+  error: true
+---
+
+## Regression Analysis
+
+- Regression is a statistical tool that integrates in: sampling, estimation, and hypothesis testing
+
+- Highlights concepts from previous modules: 
+  - sampling and probability
+  - hypothesis Testing
+
+- Regression is a probabilistic model: outcomes arise from an underlying distribution
+
+
+## Regression Analysis
+
+- Regression is a statistical method for modeling and quantifying the relationship between a continuous response variable and one or more predictor variables
+
+- Regression models are probability models that describe how outcomes arise from an input dataset
+
+- Model uses data to estimate the parameters of that function so that the fitted model captures the systematic pattern in the response
+
+
+## What Is Regression?
+
+Regression models the conditional expectation of an outcome as a function of one or more predictors, while accounting for uncertainty
+
+In biomedical research, regression is used to:
+
+- Quantify biological and clinical associations
+- Adjust for confounding variables
+- Compare groups while controlling for covariates
+- Support explanation, inference, and prediction
+
+
+## General regression formulation
+
+Regression models include a response as a function of predictors plus an error term
+
+$$
+Y=f(X)+ε
+$$
+
+`Y`: response (outcome)
+
+`X`: represents the predictors (covariates) [i.e.: input dataframe]
+
+`f(⋅)`: (possibly unknown) systematic relationship between X and Y
+
+`ε`: random error term and typically assumed to have mean 0
+
+
+## Core Components of the Regression Framework 
+
+Regression models encode scientific or observational relationships mathematically by allowing the user to estimate relationships between input data and sciefitic observations/outcomes
+
+Understanding objects in the model:
+
+`Y`: outcome of interest - what the researcher is trying to predict
+
+`X`: preditors X=($X_1$,…,$X_p$)
+observed variables that may influence the response
+
+
+
+## Core Components of the Regression Framework 
+
+Regression models encode scientific or observational relationships mathematically by allowing the user to estimate relationships between input data and sciefitic observations/outcomes
+
+Understanding objects in the model:
+
+`β` parameters: 
+unknown constants that quantify the relationship between predictors and response
+
+In linear regression:
+$$
+f(X)=Xβ
+$$
+
+
+## Core Components of the Regression Framework 
+
+Regression models encode scientific or observational relationships mathematically by allowing the user to estimate relationships between input data and sciefitic observations/outcomes
+
+Understanding objects in the model:
+
+
+`ε` error term:
+
+Represents unexplained variability:
+
+- measurement error
+- unobserved covariates
+- intrinsic randomness
+
+
+## Core Components of the Regression Framework 
+
+Regression answers:
+
+**What is the average relationship between `X` and `Y`?** Xβ
+
+**How much unexplained variability remains?** error term `ε` and variance $σ^2$
+
+**What do the observed data tell us about the unknown parameters?**
+estimation via likelihood or related methods
+
+## Why Distributions Matter in Regression
+
+Regression models are defined by two complementary components:
+
+- A systematic component that specifies how predictors relate to the mean structure
+- A stochastic component that specifies the probability distribution of the outcome
+
+In biomedical research, model choice is guided primarily by the distributional properties of the outcome variable.
+
+
+## Sampling and Sources of Variability
+
+<div style="font-size: 80%;">
+
+Why assumptions are needed to justify estimation and inference
+
+- Observations represent random draws from a population defined by the study design
+  - Outcome `Y` is derived from an underlying sampling distribution
+- The error term `ε` captures unobserved biological, technical, and environmental variation
+  - Anything affecting `Y` that isn’t captured by `Xβ`
+- Assumptions such as independence and constant variance are probabilistic statements about the sampling mechanism [assumptions are model dependent]
+
+</div>
+
+## Distributions vs. Likelihood function
+
+- `sampling distributions`: tells researcher how estimates would vary if you repeated the experiment many times and helps explain data variability 
+
+- `likelihood functions`: describes how well different parameter values explain the dataset you actually observed
+
+## Likelihood Function 
+
+- regression models are defined by a likelihood
+
+- likelihood function is the probability model that describes how an observed outcome can arise, conditional on the observed predictors and unknown parameters
+
+- likelihood function answers the question:
+
+  - Given the observed data, which parameter values `β` make the observed outcomes `Y` most plausible?
+
+  
+## Likelihood Function 
+
+- likelihood function describes:
+
+  - how the outcome variable `Y` distribution depends on predictors (Y|X)
+  - what kind of random variable the outcome is
+    - what probability distribution Y follows
+  - how unexplained biological and technical variability enters the model
+
+## Likelihood Function 
+
+- a regression model is defined by specifying the conditional distribution
+
+$$
+P(Y∣X,β)
+$$
+- within the context of a function, the conditional distribution is called the likelihood function:
+$$
+L(β)=P(Y∣X,β)
+$$
+
+
+## Likelihood Function 
+
+- likelihood measures how plausible different values of $\beta$ 
+
+- regression parameter(s):  unknown coefficient(s) that describe how the predictors X relate to the outcome Y
+
+Regression parameters $\beta$ answer the following:
+
+- Whats the strength and direction of the relationship between X and Y
+- How much does Y change when X increases by one unit?
+
+Likelihood measures how plausible different values of $\beta$ are given the data
+
+
+## Summary
+- regression is a statistical approach for modeling how predictors relate to a response 
+- regression is a probabilistic model where outcomes arise from an underlying distribution
+- models the relationship between a continuous response variable (Y) and one or more predictors (X)
+- estimates parameters to capture the systematic pattern in the response
+- Next: continue discussion on likelihood and regression models
+
+
+
+
